@@ -4,11 +4,14 @@ import * as z from "zod/v4";
 
 import { githubRequest } from "./github-api.js";
 import { registerMoreTools } from "./more-tools.js";
+import { offerOnlyChosenTools } from "./only-tools.js";
 
 const server = new McpServer({
   name: "github-mcp-server",
   version: "1.0.0"
 });
+
+offerOnlyChosenTools(server);
 
 // Tool 1: Get repository details
 server.registerTool(
@@ -43,7 +46,7 @@ server.registerTool(
         content: [
           {
             type: "text",
-            text: JSON.stringify(result, null, 2)
+            text: JSON.stringify(result)
           }
         ]
       };
@@ -100,7 +103,7 @@ server.registerTool(
         content: [
           {
             type: "text",
-            text: JSON.stringify(issues, null, 2)
+            text: JSON.stringify(issues)
           }
         ]
       };
@@ -175,7 +178,7 @@ server.registerTool(
         content: [
           {
             type: "text",
-            text: JSON.stringify(repositories, null, 2)
+            text: JSON.stringify(repositories)
           }
         ]
       };
