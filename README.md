@@ -9,7 +9,7 @@ An MCP server that lets an AI app read from GitHub.
 | `list_repositories` | Repositories of a user, or your own |
 | `get_issue` | One issue or pull request with its description |
 | `list_pull_requests` | Pull requests, filtered by open, closed or all |
-| `list_pull_request_files` | Files changed in a pull request |
+| `list_pull_request_files` | Files changed in a pull request, with the changed lines |
 | `list_commits` | Latest commits, also from another branch |
 | `get_file_content` | One text file |
 | `list_workflow_runs` | GitHub Actions runs, for example only failed ones |
@@ -31,6 +31,14 @@ Connect it to Claude Code from this folder:
     claude mcp add github-tutorial -- node "$PWD/dist/index.js"
 
 The server looks for `.env` in the folder where the AI app starts it. If your app starts elsewhere, set `GITHUB_TOKEN` as an environment variable instead.
+
+## Offer fewer tools
+
+Every tool in the list uses some of the AI model's tokens. To offer only the tools you need, set `TOOLS` in `.env` or as an environment variable:
+
+    TOOLS=list_workflow_runs,list_workflow_jobs,list_pull_requests,list_pull_request_files,get_file_content
+
+Without `TOOLS`, the server offers all 10.
 
 ## Try it
 

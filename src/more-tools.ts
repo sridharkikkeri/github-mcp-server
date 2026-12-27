@@ -4,6 +4,7 @@ import * as z from "zod/v4";
 import { githubRequest } from "./github-api.js";
 
 const MAX_TEXT = 50_000;
+const MAX_PATCH = 3_000;
 
 // Inputs that most tools share
 const owner = z.string().min(1).describe("GitHub repository owner");
@@ -24,7 +25,7 @@ async function run(handler: () => Promise<unknown>) {
   try {
     return {
       content: [
-        { type: "text" as const, text: JSON.stringify(await handler(), null, 2) }
+        { type: "text" as const, text: JSON.stringify(await handler()) }
       ]
     };
   } catch (error) {
@@ -117,7 +118,7 @@ export function registerMoreTools(server: McpServer) {
     "list_pull_request_files",
     {
       description:
-        "List the files changed in a pull request, with added and deleted line counts. Useful to decide what to test.",
+        "List the files changed in a pull request, with the changed lines. Useful to find a bug or decide what to test.",
       inputSchema: z.object({
         owner,
         repo,
@@ -135,7 +136,9 @@ export function registerMoreTools(server: McpServer) {
           file: file.filename,
           status: file.status,
           additions: file.additions,
-          deletions: file.deletions
+          deletions: file.deletions,
+          changes: file.patch?.slice(0, MAX_PATCH) ?? null,
+          changesCut: (file.patch?.length ?? 0) > MAX_PATCH
         }));
       })
   );
