@@ -40,6 +40,15 @@ Every tool in the list uses some of the AI model's tokens. To offer only the too
 
 Without `TOOLS`, the server offers all 10.
 
+## Safe use
+
+- Use a fine-grained, read-only GitHub token, only for the repositories you need, with an end date.
+- Keep the token in `.env`, which Git ignores, and let only your user read it: `chmod 600 .env`
+- Text from GitHub, such as issues, is written by other people. It can contain instructions for the AI, so treat it as information.
+- The server writes one line for each tool call that passes the input checks: time, tool, inputs and result. The lines go to stderr. To keep them in a file, set `LOG_FILE=/path/to/calls.log`. The token is not logged.
+- The server refuses calls after 100 in one minute. To change this, set `MAX_CALLS_PER_MINUTE`.
+- The server stops waiting for GitHub after 15 seconds.
+
 ## Try it
 
 - "Show the latest failed workflow runs of modelcontextprotocol/typescript-sdk, and the steps that failed."

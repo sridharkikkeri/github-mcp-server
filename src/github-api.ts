@@ -3,6 +3,8 @@ import "dotenv/config";
 const BASE_URL =
   process.env.GITHUB_API_BASE_URL ?? "https://api.github.com";
 
+const MAX_WAIT = 15_000; // 15 seconds
+
 export async function githubRequest<T>(
   endpoint: string
 ): Promise<T> {
@@ -23,7 +25,8 @@ export async function githubRequest<T>(
 
   const response = await fetch(`${BASE_URL}${endpoint}`, {
     method: "GET",
-    headers
+    headers,
+    signal: AbortSignal.timeout(MAX_WAIT)
   });
 
   if (!response.ok) {
