@@ -3,6 +3,7 @@ import { serveStdio } from "@modelcontextprotocol/server/stdio";
 import * as z from "zod/v4";
 
 import { githubRequest } from "./github-api.js";
+import { logAndLimitCalls } from "./log-and-limit.js";
 import { registerMoreTools } from "./more-tools.js";
 import { offerOnlyChosenTools } from "./only-tools.js";
 
@@ -11,6 +12,7 @@ const server = new McpServer({
   version: "1.0.0"
 });
 
+logAndLimitCalls(server);
 offerOnlyChosenTools(server);
 
 // Tool 1: Get repository details
